@@ -5,7 +5,10 @@ title: Farog Basher
 theme: PaperMod
 googleAnalytics: "G-SCHV0RTLFW"
 enableRobotsTXT: true
-
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
 menu:
   main:
     - identifier: home
