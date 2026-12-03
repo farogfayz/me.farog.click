@@ -2,127 +2,127 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://me.farog.click/projects/omada/</loc>
+    <loc>http://localhost:1313/projects/omada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/projects/omada-mcp/</loc>
+    <loc>http://localhost:1313/projects/omada-mcp/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/projects/ansible/</loc>
+    <loc>http://localhost:1313/projects/ansible/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/projects/ddos/</loc>
+    <loc>http://localhost:1313/projects/ddos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/projects/wazuhseim/</loc>
+    <loc>http://localhost:1313/projects/wazuhseim/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/ai/</loc>
+    <loc>http://localhost:1313/tags/ai/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/ansible/</loc>
+    <loc>http://localhost:1313/tags/ansible/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/automation/</loc>
+    <loc>http://localhost:1313/tags/automation/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/aws/</loc>
+    <loc>http://localhost:1313/tags/aws/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/aws-segamaker/</loc>
+    <loc>http://localhost:1313/tags/aws-segamaker/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/categories/</loc>
+    <loc>http://localhost:1313/categories/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/cisco/</loc>
+    <loc>http://localhost:1313/tags/cisco/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/devops/</loc>
+    <loc>http://localhost:1313/tags/devops/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/docker/</loc>
+    <loc>http://localhost:1313/tags/docker/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/</loc>
+    <loc>http://localhost:1313/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/freeradius/</loc>
+    <loc>http://localhost:1313/tags/freeradius/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/infrastructure-as-code/</loc>
+    <loc>http://localhost:1313/tags/infrastructure-as-code/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/juypterlab/</loc>
+    <loc>http://localhost:1313/tags/juypterlab/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/linux/</loc>
+    <loc>http://localhost:1313/tags/linux/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/linux-ubuntu/</loc>
+    <loc>http://localhost:1313/tags/linux-ubuntu/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/logging/</loc>
+    <loc>http://localhost:1313/tags/logging/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/mariadb/</loc>
+    <loc>http://localhost:1313/tags/mariadb/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/mcp/</loc>
+    <loc>http://localhost:1313/tags/mcp/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/network-automation/</loc>
+    <loc>http://localhost:1313/tags/network-automation/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/omada/</loc>
+    <loc>http://localhost:1313/tags/omada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/projects/</loc>
+    <loc>http://localhost:1313/projects/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/python/</loc>
+    <loc>http://localhost:1313/tags/python/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/search/</loc>
+    <loc>http://localhost:1313/search/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/</loc>
+    <loc>http://localhost:1313/tags/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/wazuh/</loc>
+    <loc>http://localhost:1313/tags/wazuh/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://me.farog.click/tags/wifi/</loc>
+    <loc>http://localhost:1313/tags/wifi/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

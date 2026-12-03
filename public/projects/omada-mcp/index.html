@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
@@ -9,16 +9,16 @@
 <meta name="keywords" content="Python, MCP, Omada, Wifi, Automation, Linux">
 <meta name="description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
 <meta name="author" content="">
-<link rel="canonical" href="https://me.farog.click/projects/omada-mcp/">
+<link rel="canonical" href="http://localhost:1313/projects/omada-mcp/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.184e398238821135ba5a934bb86b8016499604fef4e93fb5aa74f409ee440910.css" integrity="sha256-GE45gjiCETW6WpNLuGuAFkmWBP706T&#43;1qnT0Ce5ECRA=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://me.farog.click/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://me.farog.click/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://me.farog.click/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://me.farog.click/apple-touch-icon.png">
-<link rel="mask-icon" href="https://me.farog.click/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://me.farog.click/projects/omada-mcp/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/projects/omada-mcp/">
 <noscript>
     <style>
         #theme-toggle,
@@ -69,7 +69,7 @@
           gtag('js', new Date());
           gtag('config', 'G-SCHV0RTLFW');
         }
-      </script><meta property="og:url" content="https://me.farog.click/projects/omada-mcp/">
+      </script><meta property="og:url" content="http://localhost:1313/projects/omada-mcp/">
   <meta property="og:site_name" content="Farog Basher">
   <meta property="og:title" content="Omada RF MCP — AI-Assisted Wi-Fi RF Tuning">
   <meta property="og:description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
@@ -82,9 +82,9 @@
     <meta property="article:tag" content="Wifi">
     <meta property="article:tag" content="Automation">
     <meta property="article:tag" content="Linux">
-    <meta property="og:image" content="https://me.farog.click/projects/omada-mcp.png">
+    <meta property="og:image" content="http://localhost:1313/projects/omada-mcp.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://me.farog.click/projects/omada-mcp.png">
+<meta name="twitter:image" content="http://localhost:1313/projects/omada-mcp.png">
 <meta name="twitter:title" content="Omada RF MCP — AI-Assisted Wi-Fi RF Tuning">
 <meta name="twitter:description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
 
@@ -98,13 +98,13 @@
       "@type": "ListItem",
       "position":  1 ,
       "name": "Projects",
-      "item": "https://me.farog.click/projects/"
+      "item": "http://localhost:1313/projects/"
     }, 
     {
       "@type": "ListItem",
       "position":  2 ,
       "name": "Omada RF MCP — AI-Assisted Wi-Fi RF Tuning",
-      "item": "https://me.farog.click/projects/omada-mcp/"
+      "item": "http://localhost:1313/projects/omada-mcp/"
     }
   ]
 }
@@ -122,18 +122,18 @@
   "articleBody": "Project Overview omada-rf-mcp is a small Python MCP (Model Context Protocol) server that connects an AI assistant directly to a TP-Link Omada wireless controller, so RF work on a large Wi-Fi estate can be done in plain language instead of hundreds of clicks in a web UI.\nThe goal was practical rather than academic. On a campus network with several hundred access points, answering a question such as “which APs sit on the same channel as their neighbours?” meant opening each AP in the controller one at a time. This server turns that into a single request, and lets the same assistant apply the resulting change — while keeping a human in control of every write.\nIt is deliberately minimal: no agent framework and no abstraction layers, just one MCP server, a thin API client, and typed tools that map closely onto what the controller actually exposes.\nArchitecture \u0026 Workflow MCP Client Any MCP-capable assistant (Claude Desktop or CLI) Receives natural-language intent from the operator Shows the exact payload of every change before it is written omada-rf-mcp Server Python, speaking MCP over stdio Exposes a set of typed, documented tools Credentials live only in a local .env file, never in the code or the conversation Every write defaults to dry_run=True Omada Open API Path OAuth2 client-credentials authentication against the controller Site, device, client and per-radio configuration Used for inventory, analysis and configuration changes Direct AP SSH Path Uses the controller’s own Site Device Account Runs cliclientd wltool scan on the access point itself Provides a real over-the-air read, which the Open API does not expose The Two Data Paths The most interesting design problem in this project was that TP-Link’s real RF scanning features are UI-only. RF Scan, Interference Detection and AI WLAN Optimization all live in the controller’s web interface, and I could not confirm that any of them is reachable through the Open API.\nSo the server deliberately offers two different kinds of truth:\nPath What it gives you Honest limitation Open API What every AP is configured to do — channel, width, transmit power Configuration, not measurement AP over SSH What the AP hears on the air right now Output format is undocumented and varies by model and firmware analyze_channel_plan is a solid first pass built on the configuration view, and rf_channel_scan exists for when a genuine over-the-air read is required. The scan tool intentionally does not parse or interpret its output — the raw text is returned so the operator reads it themselves until they trust the format on their own hardware.\nTools Exposed Through the Open API\nlist_sites — list controller sites list_aps — list APs on a site with their radio fields get_ap_detail — raw detail for a single AP by MAC analyze_channel_plan — 2.4 GHz / 5 GHz crowding report with a least-crowded channel suggestion set_ap_radio — change channel, transmit power or width on one AP raw_request — call any Omada Open API endpoint directly Through direct SSH to the AP\ntest_ap_ssh — connectivity check using the AP’s local device account ssh_run_command — run an arbitrary command on an AP rf_channel_scan — perform a real channel scan, following TP-Link’s own troubleshooting documentation Safety Model Pointing a language model at the radios of a production network deserves more care than an ordinary automation script, so the safeguards are built into the tools rather than bolted on afterwards:\nWrites are opt-in per call. set_ap_radio runs with dry_run=True by default and returns the payload it would send, so the change can be reviewed before anything is applied. Read-only by default. Most of the tools cannot modify the network at all. No interpretation of scan output. Raw results are surfaced rather than summarised, so a parsing assumption can never silently become a configuration decision. Credentials stay local. Secrets are loaded from .env; only env.example is committed. Pilot first. The documentation is explicit that the API header format and the wltool syntax shift between firmware versions, and that both should be verified on a handful of APs before being trusted across an entire estate. Technologies Used Python 3 — MCP server and API client Model Context Protocol — tool interface to the AI assistant TP-Link Omada Open API — OAuth2 client credentials over REST SSH — direct access to access points for live channel scans Linux — deployment host Use Case Built for and used against a live university campus network of several hundred access points across more than thirty buildings. Typical sessions include auditing which APs share a channel with their neighbours, identifying access points that have dropped off the controller, reviewing transmit power across a building, and applying a reviewed channel or power change to a specific AP.\nWhat This Project Demonstrates Designing an MCP integration around a real vendor API, including its undocumented gaps Treating an AI assistant as an operator interface without surrendering control of production changes Combining two imperfect data sources — configuration state and live measurement — and being explicit about what each can and cannot tell you Practical wireless engineering: channel planning, transmit power, interference and co-channel overlap at campus scale Secure handling of controller and device credentials in a tool intended to be shared publicly ",
   "wordCount" : "865",
   "inLanguage": "en",
-  "image":"https://me.farog.click/projects/omada-mcp.png","datePublished": "0001-01-01T00:00:00Z",
+  "image":"http://localhost:1313/projects/omada-mcp.png","datePublished": "0001-01-01T00:00:00Z",
   "dateModified": "0001-01-01T00:00:00Z",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://me.farog.click/projects/omada-mcp/"
+    "@id": "http://localhost:1313/projects/omada-mcp/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Farog Basher",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://me.farog.click/favicon.ico"
+      "url": "http://localhost:1313/favicon.ico"
     }
   }
 }
@@ -155,7 +155,7 @@
 <header class="header sticky-header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://me.farog.click/" accesskey="h" title="Farog Basher (Alt + H)">Farog Basher</a>
+            <a href="http://localhost:1313/" accesskey="h" title="Farog Basher (Alt + H)">Farog Basher</a>
             <span class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -183,17 +183,17 @@
         </div>
         <ul id="menu">
             <li>
-                <a href="https://me.farog.click/" title="Home 🏠">
+                <a href="http://localhost:1313/" title="Home 🏠">
                     <span>Home 🏠</span>
                 </a>
             </li>
             <li>
-                <a href="https://me.farog.click/projects" title="Projects 👨🏻‍💻">
+                <a href="http://localhost:1313/projects" title="Projects 👨🏻‍💻">
                     <span>Projects 👨🏻‍💻</span>
                 </a>
             </li>
             <li>
-                <a href="https://me.farog.click/search" title="Search 🔍 (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search" title="Search 🔍 (Alt &#43; /)" accesskey=/>
                     <span>Search 🔍</span>
                 </a>
             </li>
@@ -209,7 +209,7 @@
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://me.farog.click/">Home</a>&nbsp;»&nbsp;<a href="https://me.farog.click/projects/">Projects</a></div>
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/projects/">Projects</a></div>
     <h1 class="post-title entry-hint-parent">
       Omada RF MCP — AI-Assisted Wi-Fi RF Tuning
     </h1>
@@ -223,7 +223,7 @@
 </div>
   </header> 
 <figure class="entry-cover">
-        <img loading="eager" src="https://me.farog.click/projects/omada-mcp.png" alt="">
+        <img loading="eager" src="http://localhost:1313/projects/omada-mcp.png" alt="">
         
 </figure><div class="toc">
     <details >
@@ -375,19 +375,19 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://me.farog.click/tags/python/">Python</a></li>
-      <li><a href="https://me.farog.click/tags/mcp/">MCP</a></li>
-      <li><a href="https://me.farog.click/tags/omada/">Omada</a></li>
-      <li><a href="https://me.farog.click/tags/wifi/">Wifi</a></li>
-      <li><a href="https://me.farog.click/tags/automation/">Automation</a></li>
-      <li><a href="https://me.farog.click/tags/linux/">Linux</a></li>
+      <li><a href="http://localhost:1313/tags/python/">Python</a></li>
+      <li><a href="http://localhost:1313/tags/mcp/">MCP</a></li>
+      <li><a href="http://localhost:1313/tags/omada/">Omada</a></li>
+      <li><a href="http://localhost:1313/tags/wifi/">Wifi</a></li>
+      <li><a href="http://localhost:1313/tags/automation/">Automation</a></li>
+      <li><a href="http://localhost:1313/tags/linux/">Linux</a></li>
     </ul>
   </footer>
 </article>
     </main>
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="https://me.farog.click/">Farog Basher</a></span>
+    <span>&copy; 2026 <a href="http://localhost:1313/">Farog Basher</a></span>
 </footer>
 <a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">

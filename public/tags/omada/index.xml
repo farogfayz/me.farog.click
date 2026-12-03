@@ -2,23 +2,23 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Omada on Farog Basher</title>
-    <link>https://me.farog.click/tags/omada/</link>
+    <link>http://localhost:1313/tags/omada/</link>
     <description>Recent content in Omada on Farog Basher</description>
     <generator>Hugo -- 0.154.5</generator>
     <language>en-us</language>
-    <atom:link href="https://me.farog.click/tags/omada/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/omada/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Secure Wi-Fi Authentication Using Omada, FreeRADIUS, and MySQL</title>
-      <link>https://me.farog.click/projects/omada/</link>
+      <link>http://localhost:1313/projects/omada/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://me.farog.click/projects/omada/</guid>
+      <guid>http://localhost:1313/projects/omada/</guid>
       <description>design and implementation of a secure enterprise Wi-Fi authentication system</description>
     </item>
     <item>
       <title>Omada RF MCP — AI-Assisted Wi-Fi RF Tuning</title>
-      <link>https://me.farog.click/projects/omada-mcp/</link>
+      <link>http://localhost:1313/projects/omada-mcp/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://me.farog.click/projects/omada-mcp/</guid>
+      <guid>http://localhost:1313/projects/omada-mcp/</guid>
       <description>A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings</description>
     </item>
   </channel>
