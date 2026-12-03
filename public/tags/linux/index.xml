@@ -15,6 +15,13 @@
       <description>design and implementation of a secure enterprise Wi-Fi authentication system</description>
     </item>
     <item>
+      <title>Omada RF MCP — AI-Assisted Wi-Fi RF Tuning</title>
+      <link>https://me.farog.click/projects/omada-mcp/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://me.farog.click/projects/omada-mcp/</guid>
+      <description>A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings</description>
+    </item>
+    <item>
       <title>Network Automation with Ansible</title>
       <link>https://me.farog.click/projects/ansible/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>

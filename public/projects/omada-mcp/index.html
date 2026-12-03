@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Omada RF MCP — AI-Assisted Wi-Fi RF Tuning | Farog Basher</title>
+<meta name="keywords" content="Python, MCP, Omada, Wifi, Automation, Linux">
+<meta name="description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
+<meta name="author" content="">
+<link rel="canonical" href="https://me.farog.click/projects/omada-mcp/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.184e398238821135ba5a934bb86b8016499604fef4e93fb5aa74f409ee440910.css" integrity="sha256-GE45gjiCETW6WpNLuGuAFkmWBP706T&#43;1qnT0Ce5ECRA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://me.farog.click/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://me.farog.click/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://me.farog.click/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://me.farog.click/apple-touch-icon.png">
+<link rel="mask-icon" href="https://me.farog.click/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://me.farog.click/projects/omada-mcp/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-SCHV0RTLFW"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-SCHV0RTLFW');
+        }
+      </script><meta property="og:url" content="https://me.farog.click/projects/omada-mcp/">
+  <meta property="og:site_name" content="Farog Basher">
+  <meta property="og:title" content="Omada RF MCP — AI-Assisted Wi-Fi RF Tuning">
+  <meta property="og:description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+    <meta property="article:tag" content="Python">
+    <meta property="article:tag" content="MCP">
+    <meta property="article:tag" content="Omada">
+    <meta property="article:tag" content="Wifi">
+    <meta property="article:tag" content="Automation">
+    <meta property="article:tag" content="Linux">
+    <meta property="og:image" content="https://me.farog.click/projects/omada-mcp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://me.farog.click/projects/omada-mcp.png">
+<meta name="twitter:title" content="Omada RF MCP — AI-Assisted Wi-Fi RF Tuning">
+<meta name="twitter:description" content="A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings">
+
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Projects",
+      "item": "https://me.farog.click/projects/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Omada RF MCP — AI-Assisted Wi-Fi RF Tuning",
+      "item": "https://me.farog.click/projects/omada-mcp/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Omada RF MCP — AI-Assisted Wi-Fi RF Tuning",
+  "name": "Omada RF MCP — AI-Assisted Wi-Fi RF Tuning",
+  "description": "A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings",
+  "keywords": [
+    "Python", "MCP", "Omada", "Wifi", "Automation", "Linux"
+  ],
+  "articleBody": "Project Overview omada-rf-mcp is a small Python MCP (Model Context Protocol) server that connects an AI assistant directly to a TP-Link Omada wireless controller, so RF work on a large Wi-Fi estate can be done in plain language instead of hundreds of clicks in a web UI.\nThe goal was practical rather than academic. On a campus network with several hundred access points, answering a question such as “which APs sit on the same channel as their neighbours?” meant opening each AP in the controller one at a time. This server turns that into a single request, and lets the same assistant apply the resulting change — while keeping a human in control of every write.\nIt is deliberately minimal: no agent framework and no abstraction layers, just one MCP server, a thin API client, and typed tools that map closely onto what the controller actually exposes.\nArchitecture \u0026 Workflow MCP Client Any MCP-capable assistant (Claude Desktop or CLI) Receives natural-language intent from the operator Shows the exact payload of every change before it is written omada-rf-mcp Server Python, speaking MCP over stdio Exposes a set of typed, documented tools Credentials live only in a local .env file, never in the code or the conversation Every write defaults to dry_run=True Omada Open API Path OAuth2 client-credentials authentication against the controller Site, device, client and per-radio configuration Used for inventory, analysis and configuration changes Direct AP SSH Path Uses the controller’s own Site Device Account Runs cliclientd wltool scan on the access point itself Provides a real over-the-air read, which the Open API does not expose The Two Data Paths The most interesting design problem in this project was that TP-Link’s real RF scanning features are UI-only. RF Scan, Interference Detection and AI WLAN Optimization all live in the controller’s web interface, and I could not confirm that any of them is reachable through the Open API.\nSo the server deliberately offers two different kinds of truth:\nPath What it gives you Honest limitation Open API What every AP is configured to do — channel, width, transmit power Configuration, not measurement AP over SSH What the AP hears on the air right now Output format is undocumented and varies by model and firmware analyze_channel_plan is a solid first pass built on the configuration view, and rf_channel_scan exists for when a genuine over-the-air read is required. The scan tool intentionally does not parse or interpret its output — the raw text is returned so the operator reads it themselves until they trust the format on their own hardware.\nTools Exposed Through the Open API\nlist_sites — list controller sites list_aps — list APs on a site with their radio fields get_ap_detail — raw detail for a single AP by MAC analyze_channel_plan — 2.4 GHz / 5 GHz crowding report with a least-crowded channel suggestion set_ap_radio — change channel, transmit power or width on one AP raw_request — call any Omada Open API endpoint directly Through direct SSH to the AP\ntest_ap_ssh — connectivity check using the AP’s local device account ssh_run_command — run an arbitrary command on an AP rf_channel_scan — perform a real channel scan, following TP-Link’s own troubleshooting documentation Safety Model Pointing a language model at the radios of a production network deserves more care than an ordinary automation script, so the safeguards are built into the tools rather than bolted on afterwards:\nWrites are opt-in per call. set_ap_radio runs with dry_run=True by default and returns the payload it would send, so the change can be reviewed before anything is applied. Read-only by default. Most of the tools cannot modify the network at all. No interpretation of scan output. Raw results are surfaced rather than summarised, so a parsing assumption can never silently become a configuration decision. Credentials stay local. Secrets are loaded from .env; only env.example is committed. Pilot first. The documentation is explicit that the API header format and the wltool syntax shift between firmware versions, and that both should be verified on a handful of APs before being trusted across an entire estate. Technologies Used Python 3 — MCP server and API client Model Context Protocol — tool interface to the AI assistant TP-Link Omada Open API — OAuth2 client credentials over REST SSH — direct access to access points for live channel scans Linux — deployment host Use Case Built for and used against a live university campus network of several hundred access points across more than thirty buildings. Typical sessions include auditing which APs share a channel with their neighbours, identifying access points that have dropped off the controller, reviewing transmit power across a building, and applying a reviewed channel or power change to a specific AP.\nWhat This Project Demonstrates Designing an MCP integration around a real vendor API, including its undocumented gaps Treating an AI assistant as an operator interface without surrendering control of production changes Combining two imperfect data sources — configuration state and live measurement — and being explicit about what each can and cannot tell you Practical wireless engineering: channel planning, transmit power, interference and co-channel overlap at campus scale Secure handling of controller and device credentials in a tool intended to be shared publicly ",
+  "wordCount" : "865",
+  "inLanguage": "en",
+  "image":"https://me.farog.click/projects/omada-mcp.png","datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://me.farog.click/projects/omada-mcp/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Farog Basher",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://me.farog.click/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header sticky-header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://me.farog.click/" accesskey="h" title="Farog Basher (Alt + H)">Farog Basher</a>
+            <span class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch"><li>|</li>
+                </ul>
+            </span>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://me.farog.click/" title="Home 🏠">
+                    <span>Home 🏠</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://me.farog.click/projects" title="Projects 👨🏻‍💻">
+                    <span>Projects 👨🏻‍💻</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://me.farog.click/search" title="Search 🔍 (Alt &#43; /)" accesskey=/>
+                    <span>Search 🔍</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://my-s3-pers-files.s3.us-east-2.amazonaws.com/Resume.pdf" title="Resume 🤝">
+                    <span>Resume 🤝</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="https://me.farog.click/">Home</a>&nbsp;»&nbsp;<a href="https://me.farog.click/projects/">Projects</a></div>
+    <h1 class="post-title entry-hint-parent">
+      Omada RF MCP — AI-Assisted Wi-Fi RF Tuning
+    </h1>
+    <div class="post-description">
+      A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings
+    </div>
+    <div class="post-meta">
+
+
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="https://me.farog.click/projects/omada-mcp.png" alt="">
+        
+</figure><div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">‎ Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#project-overview" aria-label="Project Overview">Project Overview</a></li>
+                <li>
+                    <a href="#architecture--workflow" aria-label="Architecture &amp; Workflow">Architecture &amp; Workflow</a><ul>
+                        
+                <li>
+                    <a href="#mcp-client" aria-label="MCP Client">MCP Client</a></li>
+                <li>
+                    <a href="#omada-rf-mcp-server" aria-label="omada-rf-mcp Server">omada-rf-mcp Server</a></li>
+                <li>
+                    <a href="#omada-open-api-path" aria-label="Omada Open API Path">Omada Open API Path</a></li>
+                <li>
+                    <a href="#direct-ap-ssh-path" aria-label="Direct AP SSH Path">Direct AP SSH Path</a></li></ul>
+                </li>
+                <li>
+                    <a href="#the-two-data-paths" aria-label="The Two Data Paths">The Two Data Paths</a></li>
+                <li>
+                    <a href="#tools-exposed" aria-label="Tools Exposed">Tools Exposed</a></li>
+                <li>
+                    <a href="#safety-model" aria-label="Safety Model">Safety Model</a></li>
+                <li>
+                    <a href="#technologies-used" aria-label="Technologies Used">Technologies Used</a></li>
+                <li>
+                    <a href="#use-case" aria-label="Use Case">Use Case</a></li>
+                <li>
+                    <a href="#what-this-project-demonstrates" aria-label="What This Project Demonstrates">What This Project Demonstrates</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><h2 id="project-overview">Project Overview<a hidden class="anchor" aria-hidden="true" href="#project-overview">#</a></h2>
+<p><strong>omada-rf-mcp</strong> is a small Python <strong>MCP (Model Context Protocol)</strong> server that connects an AI assistant directly to a <strong>TP-Link Omada</strong> wireless controller, so RF work on a large Wi-Fi estate can be done in plain language instead of hundreds of clicks in a web UI.</p>
+<p>The goal was practical rather than academic. On a campus network with several hundred access points, answering a question such as <em>&ldquo;which APs sit on the same channel as their neighbours?&rdquo;</em> meant opening each AP in the controller one at a time. This server turns that into a single request, and lets the same assistant apply the resulting change — while keeping a human in control of every write.</p>
+<p>It is deliberately minimal: no agent framework and no abstraction layers, just one MCP server, a thin API client, and typed tools that map closely onto what the controller actually exposes.</p>
+<hr>
+<h2 id="architecture--workflow">Architecture &amp; Workflow<a hidden class="anchor" aria-hidden="true" href="#architecture--workflow">#</a></h2>
+<h3 id="mcp-client">MCP Client<a hidden class="anchor" aria-hidden="true" href="#mcp-client">#</a></h3>
+<ul>
+<li>Any MCP-capable assistant (Claude Desktop or CLI)</li>
+<li>Receives natural-language intent from the operator</li>
+<li>Shows the exact payload of every change before it is written</li>
+</ul>
+<h3 id="omada-rf-mcp-server">omada-rf-mcp Server<a hidden class="anchor" aria-hidden="true" href="#omada-rf-mcp-server">#</a></h3>
+<ul>
+<li>Python, speaking <strong>MCP over stdio</strong></li>
+<li>Exposes a set of typed, documented tools</li>
+<li>Credentials live only in a local <code>.env</code> file, never in the code or the conversation</li>
+<li>Every write defaults to <code>dry_run=True</code></li>
+</ul>
+<h3 id="omada-open-api-path">Omada Open API Path<a hidden class="anchor" aria-hidden="true" href="#omada-open-api-path">#</a></h3>
+<ul>
+<li><strong>OAuth2 client-credentials</strong> authentication against the controller</li>
+<li>Site, device, client and per-radio configuration</li>
+<li>Used for inventory, analysis and configuration changes</li>
+</ul>
+<h3 id="direct-ap-ssh-path">Direct AP SSH Path<a hidden class="anchor" aria-hidden="true" href="#direct-ap-ssh-path">#</a></h3>
+<ul>
+<li>Uses the controller&rsquo;s own <strong>Site Device Account</strong></li>
+<li>Runs <code>cliclientd wltool scan</code> on the access point itself</li>
+<li>Provides a real over-the-air read, which the Open API does not expose</li>
+</ul>
+<hr>
+<h2 id="the-two-data-paths">The Two Data Paths<a hidden class="anchor" aria-hidden="true" href="#the-two-data-paths">#</a></h2>
+<p>The most interesting design problem in this project was that <strong>TP-Link&rsquo;s real RF scanning features are UI-only</strong>. RF Scan, Interference Detection and AI WLAN Optimization all live in the controller&rsquo;s web interface, and I could not confirm that any of them is reachable through the Open API.</p>
+<p>So the server deliberately offers two different kinds of truth:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Path</th>
+          <th>What it gives you</th>
+          <th>Honest limitation</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Open API</strong></td>
+          <td>What every AP is <em>configured</em> to do — channel, width, transmit power</td>
+          <td>Configuration, not measurement</td>
+      </tr>
+      <tr>
+          <td><strong>AP over SSH</strong></td>
+          <td>What the AP <em>hears</em> on the air right now</td>
+          <td>Output format is undocumented and varies by model and firmware</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>analyze_channel_plan</code> is a solid first pass built on the configuration view, and <code>rf_channel_scan</code> exists for when a genuine over-the-air read is required. The scan tool intentionally does <strong>not</strong> parse or interpret its output — the raw text is returned so the operator reads it themselves until they trust the format on their own hardware.</p>
+<hr>
+<h2 id="tools-exposed">Tools Exposed<a hidden class="anchor" aria-hidden="true" href="#tools-exposed">#</a></h2>
+<p><strong>Through the Open API</strong></p>
+<ul>
+<li><code>list_sites</code> — list controller sites</li>
+<li><code>list_aps</code> — list APs on a site with their radio fields</li>
+<li><code>get_ap_detail</code> — raw detail for a single AP by MAC</li>
+<li><code>analyze_channel_plan</code> — 2.4 GHz / 5 GHz crowding report with a least-crowded channel suggestion</li>
+<li><code>set_ap_radio</code> — change channel, transmit power or width on one AP</li>
+<li><code>raw_request</code> — call any Omada Open API endpoint directly</li>
+</ul>
+<p><strong>Through direct SSH to the AP</strong></p>
+<ul>
+<li><code>test_ap_ssh</code> — connectivity check using the AP&rsquo;s local device account</li>
+<li><code>ssh_run_command</code> — run an arbitrary command on an AP</li>
+<li><code>rf_channel_scan</code> — perform a real channel scan, following TP-Link&rsquo;s own troubleshooting documentation</li>
+</ul>
+<hr>
+<h2 id="safety-model">Safety Model<a hidden class="anchor" aria-hidden="true" href="#safety-model">#</a></h2>
+<p>Pointing a language model at the radios of a production network deserves more care than an ordinary automation script, so the safeguards are built into the tools rather than bolted on afterwards:</p>
+<ul>
+<li><strong>Writes are opt-in per call.</strong> <code>set_ap_radio</code> runs with <code>dry_run=True</code> by default and returns the payload it <em>would</em> send, so the change can be reviewed before anything is applied.</li>
+<li><strong>Read-only by default.</strong> Most of the tools cannot modify the network at all.</li>
+<li><strong>No interpretation of scan output.</strong> Raw results are surfaced rather than summarised, so a parsing assumption can never silently become a configuration decision.</li>
+<li><strong>Credentials stay local.</strong> Secrets are loaded from <code>.env</code>; only <code>env.example</code> is committed.</li>
+<li><strong>Pilot first.</strong> The documentation is explicit that the API header format and the <code>wltool</code> syntax shift between firmware versions, and that both should be verified on a handful of APs before being trusted across an entire estate.</li>
+</ul>
+<hr>
+<h2 id="technologies-used">Technologies Used<a hidden class="anchor" aria-hidden="true" href="#technologies-used">#</a></h2>
+<ul>
+<li><strong>Python 3</strong> — MCP server and API client</li>
+<li><strong>Model Context Protocol</strong> — tool interface to the AI assistant</li>
+<li><strong>TP-Link Omada Open API</strong> — OAuth2 client credentials over REST</li>
+<li><strong>SSH</strong> — direct access to access points for live channel scans</li>
+<li><strong>Linux</strong> — deployment host</li>
+</ul>
+<hr>
+<h2 id="use-case">Use Case<a hidden class="anchor" aria-hidden="true" href="#use-case">#</a></h2>
+<p>Built for and used against a live university campus network of several hundred access points across more than thirty buildings. Typical sessions include auditing which APs share a channel with their neighbours, identifying access points that have dropped off the controller, reviewing transmit power across a building, and applying a reviewed channel or power change to a specific AP.</p>
+<hr>
+<h2 id="what-this-project-demonstrates">What This Project Demonstrates<a hidden class="anchor" aria-hidden="true" href="#what-this-project-demonstrates">#</a></h2>
+<ul>
+<li>Designing an MCP integration around a real vendor API, including its undocumented gaps</li>
+<li>Treating an AI assistant as an operator interface without surrendering control of production changes</li>
+<li>Combining two imperfect data sources — configuration state and live measurement — and being explicit about what each can and cannot tell you</li>
+<li>Practical wireless engineering: channel planning, transmit power, interference and co-channel overlap at campus scale</li>
+<li>Secure handling of controller and device credentials in a tool intended to be shared publicly</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://me.farog.click/tags/python/">Python</a></li>
+      <li><a href="https://me.farog.click/tags/mcp/">MCP</a></li>
+      <li><a href="https://me.farog.click/tags/omada/">Omada</a></li>
+      <li><a href="https://me.farog.click/tags/wifi/">Wifi</a></li>
+      <li><a href="https://me.farog.click/tags/automation/">Automation</a></li>
+      <li><a href="https://me.farog.click/tags/linux/">Linux</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="https://me.farog.click/">Farog Basher</a></span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

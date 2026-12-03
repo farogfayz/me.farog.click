@@ -8,6 +8,13 @@
     <language>en-us</language>
     <atom:link href="https://me.farog.click/tags/python/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Omada RF MCP — AI-Assisted Wi-Fi RF Tuning</title>
+      <link>https://me.farog.click/projects/omada-mcp/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://me.farog.click/projects/omada-mcp/</guid>
+      <description>A Python MCP server that lets an AI assistant read and safely tune enterprise Wi-Fi RF settings</description>
+    </item>
+    <item>
       <title>DDoS Detection using Machine Learning Methods</title>
       <link>https://me.farog.click/projects/ddos/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
